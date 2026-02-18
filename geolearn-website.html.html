@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoLearn – Geografi & Naturvetenskap</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #f0a500;
+  --gold-dim: rgba(240,165,0,0.15);
+  --bg: #06090f;
+  --surface: #0d1520;
+  --surface2: #111d2e;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8edf5;
+  --muted: #6b7a8d;
+  --green: #3fb950;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 60px;
+  background: rgba(6,9,15,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 32px;
+  z-index: 1000;
+  gap: 0;
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  cursor: pointer;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 4px; }
+
+.nav-link {
+  padding: 7px 14px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  border: none; background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-link:hover { color: var(--text); background: var(--surface); }
+.nav-link.active { color: var(--gold); background: var(--gold-dim); }
+
+.nav-cta {
+  margin-left: 12px;
+  padding: 8px 18px;
+  background: var(--gold);
+  color: #000;
+  border: none; border-radius: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* ─── PAGES ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── HOME PAGE ─── */
+#page-home {
+  padding-top: 60px;
+}
+
+.hero {
+  min-height: 88vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(240,165,0,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(63,185,80,0.04) 0%, transparent 60%);
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(240,165,0,0.3);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+.btn-primary {
+  padding: 14px 36px;
+  background: var(--gold);
+  color: #000;
+  border: none; border-radius: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem; letter-spacing: 3px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,165,0,0.35); }
+
+.btn-secondary {
+  padding: 14px 36px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--muted); background: var(--surface); }
+
+/* Stats strip */
+.stats-strip {
+  display: flex; justify-content: center; gap: 60px;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.stat-item { text-align: center; }
+.stat-item .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.stat-item .lbl { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+
+/* Section */
+.section {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+/* Chapter cards grid */
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ch-card-home {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.22s;
+  position: relative;
+}
+.ch-card-home:hover { border-color: rgba(240,165,0,0.4); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+
+.ch-card-img {
+  width: 100%; height: 140px;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+  display: block;
+  background: var(--surface2);
+}
+.ch-card-home:hover .ch-card-img { opacity: 0.9; }
+
+.ch-card-body { padding: 18px 20px; }
+.ch-num-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.ch-card-title { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+.ch-card-count { font-size: 0.8rem; color: var(--muted); }
+
+.ch-card-home .play-badge {
+  position: absolute; top: 12px; right: 12px;
+  width: 32px; height: 32px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  opacity: 0; transition: opacity 0.2s;
+}
+.ch-card-home:hover .play-badge { opacity: 1; }
+
+/* How it works */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.how-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+}
+.how-icon { font-size: 2rem; margin-bottom: 14px; }
+.how-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.how-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+footer span { color: var(--gold); }
+
+/* ─── CHAPTERS LIST PAGE ─── */
+#page-chapters { padding-top: 60px; }
+
+.page-hero-sm {
+  padding: 60px 24px 40px;
+  max-width: 1100px; margin: 0 auto;
+}
+.page-hero-sm h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.page-hero-sm p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+
+.chapters-list-grid {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 24px 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.ch-list-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+.ch-list-card:hover { border-color: rgba(240,165,0,0.4); transform: translateY(-2px); }
+
+.ch-list-img {
+  width: 100%; height: 160px;
+  object-fit: cover; opacity: 0.65;
+  background: var(--surface2);
+}
+
+.ch-list-body { padding: 20px; }
+.ch-list-num { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 0.72rem; letter-spacing: 3px; margin-bottom: 6px; }
+.ch-list-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+
+.slides-preview {
+  display: flex; flex-direction: column; gap: 5px; margin-top: 12px;
+}
+.slide-preview-item {
+  font-size: 0.78rem; color: var(--muted);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.slide-preview-item::before { content: '›'; color: var(--gold); flex-shrink: 0; }
+
+.ch-list-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 11px;
+  background: var(--gold);
+  color: #000;
+  border: none; border-radius: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem; letter-spacing: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.ch-list-btn:hover { opacity: 0.85; }
+
+/* ─── FILM PAGE ─── */
+#page-film {
+  position: fixed; inset: 0;
+  background: #000;
+  z-index: 500;
+  display: none;
+}
+#page-film.active { display: block; }
+
+#film-bg {
+  position: absolute; inset: 0;
+  background: #000;
+}
+#film-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  filter: saturate(0.75);
+  transition: opacity 1s ease;
+}
+.bg-spinner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+
+.film-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.6) 100%);
+  z-index: 2;
+}
+
+.bar { position: absolute; left: 0; right: 0; height: 72px; background: #000; z-index: 5; }
+.bar-top { top: 0; }
+.bar-bottom { bottom: 0; }
+
+#film-topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 72px;
+  z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+}
+
+.film-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 3px; color: rgba(255,255,255,0.4); }
+
+.film-exit {
+  padding: 7px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #999;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem; cursor: pointer;
+  transition: all 0.2s;
+}
+.film-exit:hover { color: #fff; border-color: #fff; }
+
+.film-autoplay {
+  padding: 7px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #999;
+  border-radius: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem; letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.film-autoplay.playing { color: var(--gold); border-color: var(--gold); background: rgba(240,165,0,0.1); }
+
+#film-content {
+  position: absolute; inset: 0; z-index: 8;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 90px 64px 100px;
+  max-width: 940px;
+}
+
+#film-chapter-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem; letter-spacing: 4px; color: var(--gold);
+  margin-bottom: 14px;
+  opacity: 0; transform: translateY(8px);
+  transition: all 0.6s ease 0.15s;
+}
+#film-question {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05; letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  opacity: 0; transform: translateY(18px);
+  transition: all 0.7s ease 0.35s;
+}
+#film-answer {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  line-height: 1.75; color: #ccd6e0;
+  max-width: 700px;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.9);
+  opacity: 0; transform: translateY(14px);
+  transition: all 0.7s ease 0.6s;
+}
+#film-content.show #film-chapter-label,
+#film-content.show #film-question,
+#film-content.show #film-answer { opacity: 1; transform: translateY(0); }
+
+/* Dots */
+#film-dots {
+  position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; gap: 6px;
+}
+.fdot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s; }
+.fdot.active { background: var(--gold); width: 22px; border-radius: 4px; }
+
+/* Progress */
+#film-prog-wrap {
+  position: absolute; bottom: 72px; left: 0; right: 0; z-index: 10;
+  padding: 0 64px; display: flex; align-items: center; gap: 14px;
+}
+.prog-track { flex: 1; height: 2px; background: rgba(255,255,255,0.12); border-radius: 1px; }
+#film-prog-bar { height: 100%; background: var(--gold); border-radius: 1px; transition: width 0.4s; }
+#film-prog-txt { font-size: 0.76rem; color: #666; white-space: nowrap; }
+
+/* Nav arrows */
+#film-nav {
+  position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+  z-index: 10; display: flex; flex-direction: column; gap: 10px;
+}
+.fnav-btn {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; font-size: 1.2rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; backdrop-filter: blur(6px);
+}
+.fnav-btn:hover { background: rgba(240,165,0,0.25); border-color: var(--gold); }
+.fnav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* ─── ABOUT PAGE ─── */
+#page-about { padding-top: 60px; }
+.about-wrap { max-width: 760px; margin: 0 auto; padding: 70px 24px 80px; }
+.about-wrap h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem,5vw,4rem);
+  letter-spacing: 2px; margin-bottom: 8px;
+}
+.about-wrap .sub { color: var(--muted); margin-bottom: 40px; }
+.about-block { margin-bottom: 40px; }
+.about-block h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 1px; color: var(--gold); margin-bottom: 12px; }
+.about-block p { color: #b0bec5; line-height: 1.75; font-size: 0.98rem; margin-bottom: 14px; }
+
+.feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.feature-list li {
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem; color: var(--text);
+  display: flex; gap: 10px; align-items: center;
+}
+.feature-list li::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  nav { padding: 0 16px; }
+  .nav-links .nav-link { display: none; }
+  .nav-links .nav-link:last-of-type { display: block; }
+  #film-content { padding: 80px 24px 95px; }
+  #film-prog-wrap { padding: 0 24px; }
+  .stats-strip { gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">🌍 GEOLEARN</a>
+  <div class="nav-links">
+    <button class="nav-link active" id="nl-home" onclick="showPage('home')">Hem</button>
+    <button class="nav-link" id="nl-chapters" onclick="showPage('chapters')">Kapitel</button>
+    <button class="nav-link" id="nl-about" onclick="showPage('about')">Om</button>
+  </div>
+  <button class="nav-cta" onclick="startFilm(0)">▶ SPELA</button>
+</nav>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-badge">🎓 Interaktiv faktafilm</div>
+    <h1>GEOGRAFI &<br><span>NATURVETENSKAP</span></h1>
+    <p>Utforska jordens uppbyggnad, inre krafter, bergarter och global handel — med bilder och förklaringar.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="startFilm(0)">▶ STARTA FILMEN</button>
+      <button class="btn-secondary" onclick="showPage('chapters')">Bläddra kapitel →</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-item"><span class="num" id="stat-chapters">10</span><span class="lbl">Kapitel</span></div>
+    <div class="stat-item"><span class="num" id="stat-slides">29</span><span class="lbl">Bildrutor</span></div>
+    <div class="stat-item"><span class="num">3</span><span class="lbl">Lägestyper</span></div>
+    <div class="stat-item"><span class="num">∞</span><span class="lbl">Gratis</span></div>
+  </div>
+
+  <!-- Chapters preview -->
+  <div class="section">
+    <div class="section-tag">Innehåll</div>
+    <h2>Alla kapitel</h2>
+    <div class="chapters-grid" id="home-chapters-grid"></div>
+  </div>
+
+  <!-- How it works -->
+  <div class="section" style="padding-top:0">
+    <div class="section-tag">Så funkar det</div>
+    <h2>Tre sätt att lära sig</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-icon">🎬</div>
+        <h3>Faktafilm</h3>
+        <p>Bläddra genom bildrutor med fråga, svar och bakgrundsbild. Starta autoplay och sitta tillbaka.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-icon">⌨️</div>
+        <h3>Tangentbord</h3>
+        <p>Navigera med piltangenter eller mellanslag för att pausa/starta autoplay.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-icon">📱</div>
+        <h3>Mobilanpassad</h3>
+        <p>Svep upp/ner på mobilen för att navigera mellan bildrutor. Fungerar överallt.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-icon">📚</div>
+        <h3>10 kapitel</h3>
+        <p>Från jordens kärna till internationell handel – allt du behöver för provet.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Byggt med ❤️ för geografistudenter &nbsp;·&nbsp; <span>GeoLearn</span> &nbsp;·&nbsp; Gratis för alla
+  </footer>
+</div>
+
+<!-- ═══ CHAPTERS PAGE ═══ -->
+<div class="page" id="page-chapters">
+  <div class="page-hero-sm">
+    <div class="section-tag">Alla kapitel</div>
+    <h1>Välj ett kapitel</h1>
+    <p>Klicka på ett kapitel för att starta faktafilmen direkt. Varje kapitel har 2–4 bildrutor med förklaringar.</p>
+  </div>
+  <div class="chapters-list-grid" id="chapters-list-grid"></div>
+</div>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="section-tag">Om GeoLearn</div>
+    <h1>En faktafilm<br>för geografi</h1>
+    <p class="sub">Skapad för att göra geografistudier mer visuella och engagerande.</p>
+
+    <div class="about-block">
+      <h2>Vad är GeoLearn?</h2>
+      <p>GeoLearn är en interaktiv faktafilm om geografi och naturvetenskap. Innehållet täcker jordens uppbyggnad, plattektonik, vulkaner, bergarter, jordmåner och global handel.</p>
+      <p>Varje kapitel visas som en serie bildrutor med en fråga, ett förklarande svar och en passande bakgrundsbild från naturen.</p>
+    </div>
+
+    <div class="about-block">
+      <h2>Funktioner</h2>
+      <ul class="feature-list">
+        <li>10 kapitel med geografi och naturvetenskap</li>
+        <li>Autoplay-läge – perfekt för att repetera</li>
+        <li>Tangentbordsnavigering (piltangenter + mellanslag)</li>
+        <li>Svepgester på mobil</li>
+        <li>Bakgrundsbilder för varje ämne</li>
+        <li>Progressindikator per kapitel</li>
+        <li>Fungerar offline efter laddning</li>
+      </ul>
+    </div>
+
+    <div class="about-block">
+      <h2>Kapitelöversikt</h2>
+      <p>Jordens uppbyggnad · Jordskorpan · Endogena krafter · Bergskedjeveckningar · Pangea · Jordskalv · Vulkaner · Exogena krafter · Bergarter · Produktion & Handel</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FILM PAGE ═══ -->
+<div class="page" id="page-film">
+  <div class="bar bar-top"></div>
+  <div class="bar bar-bottom"></div>
+
+  <div id="film-bg"><div class="bg-spinner">🌍</div></div>
+  <div class="film-overlay"></div>
+
+  <div id="film-topbar">
+    <button class="film-exit" onclick="exitFilm()">← Tillbaka</button>
+    <div class="film-logo">GEOLEARN · FAKTAFILM</div>
+    <button class="film-autoplay" id="autoplay-btn" onclick="toggleAutoplay()">▶ AUTO</button>
+  </div>
+
+  <div id="film-content">
+    <div id="film-chapter-label"></div>
+    <div id="film-question"></div>
+    <div id="film-answer"></div>
+  </div>
+
+  <div id="film-dots"></div>
+
+  <div id="film-prog-wrap">
+    <div class="prog-track"><div id="film-prog-bar" style="width:0%"></div></div>
+    <span id="film-prog-txt">1 / 1</span>
+  </div>
+
+  <div id="film-nav">
+    <button class="fnav-btn" id="btn-prev" onclick="filmNav(-1)">↑</button>
+    <button class="fnav-btn" id="btn-next" onclick="filmNav(1)">↓</button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───
+const chapters = [
+  {
+    title: "Jordens uppbyggnad",
+    emoji: "🌍",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
+    slides: [
+      { q: "Hur gammal är jorden?", a: "Jorden är ungefär 4,6 miljarder år gammal och har kretsat runt solen lika länge. Solen och planeterna bildades ur samma gas- och dammmoln i rymden.", bg: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=80" },
+      { q: "Varför är jordens inre svårt att undersöka?", a: "Jordens inre är extremt varmt och hårt – temperaturen stiger ju djupare man borrar. Den djupaste borrhålen är bara ca 12 km, medan jordens radie är 6 370 km.", bg: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=1400&q=80" },
+      { q: "Vad består jordens kärna av?", a: "Jordens kärna består av järn och nickel. Den inre kärnan är fast tack vare enormt tryck. Temperaturen är 5 000–6 000 °C – lika varmt som solens yta.", bg: "https://images.unsplash.com/photo-1604537466158-719b1972feb8?w=1400&q=80" },
+      { q: "Vad är manteln?", a: "Manteln är lagret mellan kärnan och jordskorpan – ca 84 % av jordens volym. Den är stelnad men rörlig, och driver kontinentalplattorna via konvektionsströmmar.", bg: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Jordskorpan",
+    emoji: "🏔️",
+    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+    slides: [
+      { q: "Varför liknas jordskorpan vid äppelskalet?", a: "Jordskorpan är extremt tunn i förhållande till jordens storlek – bara ca 1 % av volymen. Under kontinenter 30–70 km, under haven bara 5–10 km.", bg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=80" },
+      { q: "Vad är kontinentalplattor?", a: "Stora bitar av jordskorpan som flyter på manteln och rör sig några centimeter per år, drivna av konvektionsströmmar.", bg: "https://images.unsplash.com/photo-1576836165612-8bc9b07e7778?w=1400&q=80" },
+      { q: "Vilka naturfenomen uppstår vid plattrörelser?", a: "Vulkaner, jordbävningar och bergskedjeveckningar uppstår längs plattgränserna, där plattor krockar, glider isär eller skaver mot varandra.", bg: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Endogena krafter",
+    emoji: "⚡",
+    img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80",
+    slides: [
+      { q: "Vad är endogena krafter?", a: "Jordens inre krafter som kommer från jordens inre värme – delvis kvarlämnande värme från jordens bildning, delvis från radioaktivt sönderfall.", bg: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=80" },
+      { q: "Vad är plattektonik?", a: "Teorin om att jordskorpan är uppdelad i stora plattor som rör sig. Förklarar var vulkaner, jordbävningar och bergskedjor uppstår.", bg: "https://images.unsplash.com/photo-1576836165612-8bc9b07e7778?w=1400&q=80" },
+      { q: "Hur uppstår jordbävningar?", a: "Spänningar byggs upp vid plattgränser och frigörs plötsligt. Seismiska vågor sprids i alla riktningar och skakar marken med enorm kraft.", bg: "https://images.unsplash.com/photo-1566296440906-a7df75ca1f77?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Bergskedjeveckningar",
+    emoji: "⛰️",
+    img: "https://images.unsplash.com/photo-1488829385020-10e4f0c5d3b5?w=800&q=80",
+    slides: [
+      { q: "Hur bildas bergskedjor?", a: "När två plattor kolliderar pressas jordskorpan uppåt som en hopskrynklad matta. Himalaya bildades när Indien kolliderade med Asien – för ca 50 miljoner år sedan.", bg: "https://images.unsplash.com/photo-1488829385020-10e4f0c5d3b5?w=1400&q=80" },
+      { q: "Yngre vs äldre bergskedjor", a: "Yngre berg (Himalaya) är höga och branta – kortare erosionstid. Äldre bergskedjor (Skanderna, ca 400 milj. år) är slipade och rundade.", bg: "https://images.unsplash.com/photo-1499336315816-097655dcfbda?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Pangea",
+    emoji: "🗺️",
+    img: "https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=800&q=80",
+    slides: [
+      { q: "Vad var Pangea?", a: "En superkontinent som existerade för ca 300 miljoner år sedan med nästan allt land samlat. Omringades av ett hav kallat Panthalassa.", bg: "https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=1400&q=80" },
+      { q: "Vilka bevis finns för Pangea?", a: "Kontinenternas former passar ihop (Afrika & Sydamerika). Samma fossiler och bergskedjor på skilda kontinenter. Spår av samma istider.", bg: "https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=1400&q=80" },
+      { q: "Pågår kontinentaldriften idag?", a: "Ja! Atlanten vidgas 2,5 cm per år. Indien fortsätter in i Asien och höjer Himalaya. Afrika och Europa rör sig mot varandra – Medelhavet krymper.", bg: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Jordskalv",
+    emoji: "💥",
+    img: "https://images.unsplash.com/photo-1566296440906-a7df75ca1f77?w=800&q=80",
+    slides: [
+      { q: "Vad är ett jordskalv?", a: "En plötslig skakning av jordskorpan när spänningar längs en förkastning frigörs. Seismiska vågor sprids och skakar allt i närheten.", bg: "https://images.unsplash.com/photo-1566296440906-a7df75ca1f77?w=1400&q=80" },
+      { q: "Varför klarar Japan jordbävningar bättre?", a: "Världens bästa jordbävningsberedskap: byggnader som svänga utan att rasa, effektiva varningssystem och välutbildad befolkning.", bg: "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=1400&q=80" },
+      { q: "Varför drabbas fattiga länder hårdare?", a: "Svagare byggnader, sämre infrastruktur och bristande varningssystem gör att konsekvenserna av samma skalv kan bli dramatiskt mycket värre.", bg: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Vulkaner",
+    emoji: "🌋",
+    img: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=800&q=80",
+    slides: [
+      { q: "Hur många aktiva vulkaner finns det?", a: "Ungefär 1 500 aktiva vulkaner på land – plus tusentals undervattenvulkaner längs spridningszonerna på havsbottnen.", bg: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=1400&q=80" },
+      { q: "Vad är 'Eldringen'?", a: "Ring of Fire – ett bälte runt Stilla havet där 75 % av jordens vulkaner och 90 % av jordbävningarna sker, längs plattgränserna.", bg: "https://images.unsplash.com/photo-1604537466158-719b1972feb8?w=1400&q=80" },
+      { q: "Hur påverkar vulkaner klimatet?", a: "Stora utbrott sprider svaveldioxid i atmosfären som reflekterar solljus och kan sänka den globala temperaturen med 0,5–1°C i flera år.", bg: "https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Exogena krafter",
+    emoji: "🏞️",
+    img: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&q=80",
+    slides: [
+      { q: "Vad är exogena krafter?", a: "Yttre krafter som formar jordens yta: vatten, is, vind och biologisk aktivitet. De bryter ner, transporterar och avsätter material.", bg: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1400&q=80" },
+      { q: "Hur formar glaciärer naturen?", a: "Glaciärer rör sig långsamt och skär ut U-formade dalar, slätter berg till rundhällar och skapar fjordar vid kusterna.", bg: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=1400&q=80" },
+      { q: "Hur påverkar vind och vågor?", a: "Vind skapar dyner och sandblästrar berg. Havsvågor eroderar klippor och skapar stacks, grottor och sandstränder längs kusterna.", bg: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Bergarter",
+    emoji: "🪨",
+    img: "https://images.unsplash.com/photo-1601134467661-3d775b999c4b?w=800&q=80",
+    slides: [
+      { q: "De tre bergartsgrupperna", a: "Magmatiska (bildade ur magma), Sedimentära (avlagrade lager) och Metamorfa (omvandlade av värme och tryck). Alla kan omvandlas till varandra.", bg: "https://images.unsplash.com/photo-1601134467661-3d775b999c4b?w=1400&q=80" },
+      { q: "Hur bildas magmatiska bergarter?", a: "När magma stelnar. Granit bildas djupt i jordskorpan (stora kristaller). Basalt bildas snabbt vid ytan från lava (små kristaller).", bg: "https://images.unsplash.com/photo-1470093851219-69951fcbb533?w=1400&q=80" },
+      { q: "Hur bildas sedimentära bergarter?", a: "Sand, lera och skalrester avsätts i lager, pressas ihop och cementeras under miljontals år till sten. Kallas också lagerbergarter.", bg: "https://images.unsplash.com/photo-1470093851219-69951fcbb533?w=1400&q=80" },
+    ]
+  },
+  {
+    title: "Produktion & Handel",
+    emoji: "🚢",
+    img: "https://images.unsplash.com/photo-1569974498991-d3c12a504f95?w=800&q=80",
+    slides: [
+      { q: "De tre ekonomiska sektorerna", a: "Primär (utvinna råvaror), Sekundär (förädla till produkter), Tertiär (tjänster). Alla samhällen behöver alla tre.", bg: "https://images.unsplash.com/photo-1569974498991-d3c12a504f95?w=1400&q=80" },
+      { q: "Varför är naturresurser ojämnt fördelade?", a: "Geologi, klimat och geografi avgör. Olja kräver miljoner år gamla förhållanden. Sverige har järnmalm och skog – Norge har olja.", bg: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80" },
+      { q: "Global handel och miljö", a: "Containerfartyg och flyg möjliggör handel. Flyg är 100× mer klimatskadligt per ton·km än sjöfart. Tåg är det mest energisnåla alternativet.", bg: "https://images.unsplash.com/photo-1579033461380-adb47c3eb938?w=1400&q=80" },
+    ]
+  }
+];
+
+// ─── PAGE ROUTING ───
+let prevPage = 'home';
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const nl = document.getElementById('nl-' + name);
+  if (nl) nl.classList.add('active');
+  window.scrollTo(0,0);
+  prevPage = name;
+}
+
+// ─── BUILD HOME GRID ───
+function buildHomeGrid() {
+  const grid = document.getElementById('home-chapters-grid');
+  grid.innerHTML = '';
+  chapters.forEach((ch, i) => {
+    const card = document.createElement('div');
+    card.className = 'ch-card-home';
+    card.innerHTML = `
+      <img class="ch-card-img" src="${ch.img}" alt="${ch.title}" loading="lazy">
+      <div class="play-badge">▶</div>
+      <div class="ch-card-body">
+        <div class="ch-num-badge">KAPITEL ${String(i+1).padStart(2,'0')}</div>
+        <div class="ch-card-title">${ch.emoji} ${ch.title}</div>
+        <div class="ch-card-count">${ch.slides.length} bildrutor</div>
+      </div>
+    `;
+    card.onclick = () => startFilm(i);
+    grid.appendChild(card);
+  });
+  document.getElementById('stat-chapters').textContent = chapters.length;
+  document.getElementById('stat-slides').textContent = chapters.reduce((s,c)=>s+c.slides.length,0);
+}
+
+// ─── BUILD CHAPTERS LIST ───
+function buildChaptersList() {
+  const grid = document.getElementById('chapters-list-grid');
+  grid.innerHTML = '';
+  chapters.forEach((ch, i) => {
+    const card = document.createElement('div');
+    card.className = 'ch-list-card';
+    const previewItems = ch.slides.map(s => `<div class="slide-preview-item">${s.q}</div>`).join('');
+    card.innerHTML = `
+      <img class="ch-list-img" src="${ch.img}" alt="${ch.title}" loading="lazy">
+      <div class="ch-list-body">
+        <div class="ch-list-num">KAPITEL ${String(i+1).padStart(2,'0')}</div>
+        <div class="ch-list-title">${ch.emoji} ${ch.title}</div>
+        <div class="slides-preview">${previewItems}</div>
+        <button class="ch-list-btn" onclick="startFilm(${i})">▶ STARTA KAPITEL</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ─── FILM STATE ───
+let filmChapter = 0;
+let filmSlide = 0;
+let autoPlay = false;
+let autoTimer = null;
+
+function startFilm(chIdx) {
+  filmChapter = chIdx;
+  filmSlide = 0;
+  autoPlay = false;
+  document.getElementById('autoplay-btn').textContent = '▶ AUTO';
+  document.getElementById('autoplay-btn').classList.remove('playing');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-film').classList.add('active');
+  renderFilmSlide();
+}
+
+function exitFilm() {
+  stopAuto();
+  document.getElementById('page-film').classList.remove('active');
+  showPage(prevPage || 'home');
+}
+
+function renderFilmSlide() {
+  const ch = chapters[filmChapter];
+  const sl = ch.slides[filmSlide];
+  const content = document.getElementById('film-content');
+  content.classList.remove('show');
+
+  document.getElementById('film-chapter-label').textContent = `KAPITEL ${filmChapter+1} · ${ch.title.toUpperCase()}`;
+  document.getElementById('film-question').textContent = sl.q;
+  document.getElementById('film-answer').textContent = sl.a;
+
+  // Progress
+  const total = ch.slides.length;
+  document.getElementById('film-prog-bar').style.width = ((filmSlide+1)/total*100) + '%';
+  document.getElementById('film-prog-txt').textContent = `${filmSlide+1} / ${total}`;
+
+  // Dots
+  const dotsEl = document.getElementById('film-dots');
+  dotsEl.innerHTML = '';
+  ch.slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'fdot' + (i===filmSlide?' active':'');
+    d.onclick = () => { filmSlide=i; renderFilmSlide(); };
+    dotsEl.appendChild(d);
+  });
+
+  // Buttons
+  document.getElementById('btn-prev').disabled = (filmSlide===0);
+  document.getElementById('btn-next').disabled = (filmSlide===total-1);
+
+  // Background
+  const bgEl = document.getElementById('film-bg');
+  const img = new Image();
+  img.onload = () => {
+    bgEl.innerHTML = '';
+    const i = document.createElement('img');
+    i.src = sl.bg;
+    i.alt = '';
+    bgEl.appendChild(i);
+  };
+  img.src = sl.bg;
+  bgEl.innerHTML = `<div class="bg-spinner">🌍</div>`;
+
+  setTimeout(() => content.classList.add('show'), 80);
+}
+
+function filmNav(dir) {
+  const ch = chapters[filmChapter];
+  const next = filmSlide + dir;
+  if (next < 0 || next >= ch.slides.length) return;
+  filmSlide = next;
+  renderFilmSlide();
+}
+
+function toggleAutoplay() {
+  autoPlay = !autoPlay;
+  const btn = document.getElementById('autoplay-btn');
+  if (autoPlay) {
+    btn.textContent = '⏸ PAUSA';
+    btn.classList.add('playing');
+    scheduleAuto();
+  } else {
+    stopAuto();
+    btn.textContent = '▶ AUTO';
+    btn.classList.remove('playing');
+  }
+}
+
+function scheduleAuto() {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    const ch = chapters[filmChapter];
+    if (filmSlide < ch.slides.length - 1) {
+      filmSlide++;
+      renderFilmSlide();
+      if (autoPlay) scheduleAuto();
+    } else {
+      stopAuto();
+      document.getElementById('autoplay-btn').textContent = '▶ AUTO';
+      document.getElementById('autoplay-btn').classList.remove('playing');
+    }
+  }, 7000);
+}
+
+function stopAuto() {
+  autoPlay = false;
+  clearTimeout(autoTimer);
+}
+
+// ─── KEYBOARD ───
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('page-film').classList.contains('active')) return;
+  if (e.key==='ArrowDown'||e.key==='ArrowRight') filmNav(1);
+  if (e.key==='ArrowUp'||e.key==='ArrowLeft') filmNav(-1);
+  if (e.key===' ') { e.preventDefault(); toggleAutoplay(); }
+  if (e.key==='Escape') exitFilm();
+});
+
+// ─── SWIPE ───
+let tStart = 0;
+document.addEventListener('touchstart', e => tStart = e.touches[0].clientY);
+document.addEventListener('touchend', e => {
+  if (!document.getElementById('page-film').classList.contains('active')) return;
+  const diff = tStart - e.changedTouches[0].clientY;
+  if (Math.abs(diff) > 50) filmNav(diff > 0 ? 1 : -1);
+});
+
+// ─── INIT ───
+buildHomeGrid();
+buildChaptersList();
+</script>
+</body>
+</html>
